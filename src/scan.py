@@ -67,7 +67,23 @@ else:
 
 print(msg)
 
-token, chat = os.getenv("TG_TOKEN"), os.getenv("TG_CHAT_ID")
+token = os.getenv("TG_TOKEN")
+chat = os.getenv("TG_CHAT_ID")
+
+print(f"DEBUG: Token letto? {bool(token)} | Chat ID letto? {bool(chat)}")
+
 if token and chat:
-    requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                  json={"chat_id": chat, "text": msg}, timeout=30)
+    try:
+        response = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat, "text": msg},
+            timeout=30
+        )
+        if response.status_code == 200:
+            print("✅ Messaggio Telegram inviato con successo!")
+        else:
+            print(f"❌ Errore Telegram API: {response.status_code} - {response.text}")
+    except Exception as e:
+        print(f"❌ Errore di connessione: {e}")
+else:
+    print("⚠️ Secrets non trovate, invio Telegram saltato.")
