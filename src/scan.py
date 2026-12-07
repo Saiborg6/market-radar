@@ -7,7 +7,7 @@ from pathlib import Path
 DATA = Path("data"); DATA.mkdir(exist_ok=True)
 DB = DATA / "market.duckdb"
 
-TICKERS = ["ENI.MI","ENEL.MI","ISP.MI","UCG.MI","STLA.MI",
+TICKERS = ["ENI.MI","ENEL.MI","ISP.MI","UCG.MI","LDO.MI",
            "PRY.MI","RACE.MI","MONC.MI","CPR.MI","BAMI.MI","TEN.MI"]
 
 def fetch(ticker, retries=3):
